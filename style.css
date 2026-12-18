@@ -1,0 +1,176 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: lightgray;
+  color: #111111;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: lightgray;
+  border-bottom: 1px solid white;
+}
+
+.sidebar {
+  position: fixed;
+  top: 43px;
+  left: 0;
+  bottom: 0;
+  width: 200px;
+  padding: 12px;
+  background: lightgray;
+  border-right: 1px solid white;
+}
+
+.sidebar.hidden {
+  display: none;
+}
+
+.nav-link {
+  display: block;
+  padding: 8px;
+  margin-bottom: 4px;
+  color: black;
+  text-decoration: none;
+}
+
+.nav-link.active {
+  background: white;
+  font-weight: bold;
+}
+
+.content {
+  margin-left: 200px;
+  padding: 16px;
+}
+
+.content.full {
+  margin-left: 0;
+}
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 22px;
+}
+
+form, .controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+input, button {
+  padding: 6px 8px;
+  font-size: 14px;
+  border: 1px solid black;
+  background: white;
+  color: #111111;
+}
+
+button {
+  cursor: pointer;
+  background: white;
+}
+
+.error {
+  color: #b00020;
+  font-size: 14px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid Black;
+  padding: 8px;
+  text-align: left;
+}
+
+th, tbody {
+  background: #f3f3f3;
+}
+
+.print-only {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .sidebar {
+    width: 160px;
+  }
+
+  .content {
+    margin-left: 160px;
+  }
+}
+
+
+@media (max-width: 767px) {
+  .sidebar {
+    display: none;
+    width: 100%;
+    position: static;
+    border-right: none;
+    border-bottom: 1px solid White;
+  }
+
+  .sidebar.open {
+    display: block;
+  }
+
+  .content,
+  .content.full {
+    margin-left: 0;
+  }
+}
+
+/* Print */
+@media print {
+  .topbar,
+  .sidebar,
+  form,
+  .controls,
+  .error,
+  .no-print {
+    display: none !important;
+  }
+
+  .content, .content.full {
+    margin-left: 0;
+    padding: 0;
+  }
+
+  .section {
+    display: none !important;
+  }
+
+  #records {
+    display: block !important;
+  }
+
+  .print-only {
+    display: block;
+  }
+}

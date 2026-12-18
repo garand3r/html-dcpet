@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Grading System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button type="button" id="menuBtn">Menu</button>
+    <strong>Student Grading System</strong>
+  </header>
+
+  <nav id="sideMenu" class="sidebar">
+    <a href="#dashboard" class="nav-link active" data-section="dashboard">Dashboard</a>
+    <a href="#records" class="nav-link" data-section="records">Grade Records</a>
+    <a href="#scale" class="nav-link" data-section="scale">Grading Scale</a>
+  </nav>
+
+  <main class="content">
+    <p id="printDate" class="print-only"></p>
+
+    <section id="dashboard" class="section active">
+      <h1>Dashboard</h1>
+      <p>Total Students: <strong id="totalCount">0</strong></p>
+      <p>Class Average: <strong id="classAvg">0.00</strong></p>
+      <p>Passed (above 75): <strong id="passedCount">0</strong></p>
+      <p>Failed (Below 75): <strong id="failedCount">0</strong></p>
+    </section>
+
+    <section id="records" class="section">
+      <h1>Grade Records</h1>
+
+      <form id="gradeForm">
+        <input id="studentName" type="text" placeholder="Student name" required />
+        <input id="quizScore" type="number" min="0" max="100" placeholder="Quiz" required />
+        <input id="midtermScore" type="number" min="0" max="100" placeholder="Midterm" required />
+        <input id="finalScore" type="number" min="0" max="100" placeholder="Final" required />
+        <button type="submit">Add</button>
+      </form>
+      <p id="errorMsg" class="error"></p>
+
+      <div class="controls">
+        <input id="searchBox" type="search" placeholder="Search name..." />
+        <button type="button" id="printBtn">Print</button>
+        <button type="button" id="resetBtn">Reset</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Quiz</th>
+              <th>Midterm</th>
+              <th>Final</th>
+              <th>Average</th>
+              <th>Grade</th>
+              <th>Status</th>
+              <th class="no-print">Action</th>
+            </tr>
+          </thead>
+          <tbody id="gradeRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="scale" class="section">
+      <h1>Grading Scale</h1>
+      <table>
+        <thead>
+          <tr>
+            <th>Average</th>
+            <th>Grade</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>90 - 100</td><td>A</td><td>Passed</td></tr>
+          <tr><td>80 - 89</td><td>B</td><td>Passed</td></tr>
+          <tr><td>75 - 79</td><td>C</td><td>Passed</td></tr>
+          <tr><td>60 - 74</td><td>D</td><td>Failed</td></tr>
+          <tr><td>0 - 59</td><td>F</td><td>Failed</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
